@@ -39,9 +39,9 @@
 <script>
 (function(){
  const details = [
-  {eyebrow:"01 / NICE FRAMEWORK",title:"NICE Framework Role Analysis",description:"Academic analysis of three digital-forensics-related work roles, their tasks, knowledge and skills, plus a learning roadmap and relevant certifications.",tags:["NICE Framework","KST / TKS","Career Mapping"],status:"Coursework report and presentation are being prepared for portfolio publication."},
-  {eyebrow:"02 / DIGITAL FORENSICS",title:"Digital Forensics Lab",description:"A forensic workflow using a public training disk image, FTK Imager and Autopsy. The investigation documents acquisition, hashing, examination and findings.",tags:["FTK Imager","Autopsy","Chain of Custody"],status:"Practical examination results and screenshots will be added after the lab is completed."},
-  {eyebrow:"03 / INCIDENT INVESTIGATION",title:"Giza Advertising Screen Incident",description:"An open-source case study of the reported advertising-screen incident on 26th of July Corridor, Giza, covering source reliability, a timeline, potential digital evidence and competing hypotheses.",tags:["OSINT","Incident Response","Evidence Handling"],status:"Research-based academic case study; no claim of access to private systems or original forensic evidence."},
+  {eyebrow:"01 / NICE FRAMEWORK",title:"NICE Framework Role Analysis",url:"project-nice.html",description:"Academic analysis of three digital-forensics-related work roles, their tasks, knowledge and skills, plus a learning roadmap and relevant certifications.",tags:["NICE Framework","KST / TKS","Career Mapping"],status:"Coursework report and presentation are being prepared for portfolio publication."},
+  {eyebrow:"02 / DIGITAL FORENSICS",title:"Digital Forensics Lab",url:"project-forensics-lab.html",description:"A forensic workflow using a public training disk image, FTK Imager and Autopsy. The investigation documents acquisition, hashing, examination and findings.",tags:["FTK Imager","Autopsy","Chain of Custody"],status:"Practical examination results and screenshots will be added after the lab is completed."},
+  {eyebrow:"03 / INCIDENT INVESTIGATION",title:"Giza Advertising Screen Incident",url:"project-giza-incident.html",description:"An open-source case study of the reported advertising-screen incident on 26th of July Corridor, Giza, covering source reliability, a timeline, potential digital evidence and competing hypotheses.",tags:["OSINT","Incident Response","Evidence Handling"],status:"Research-based academic case study; no claim of access to private systems or original forensic evidence."},
   {eyebrow:"04 / DATA SANITIZATION",title:"NIST SP 800-88 Media Sanitization",description:"A comparison of Clear, Purge and Destroy, with media-specific recommendations for HDDs, SSDs and USB drives, verification steps and a sanitization certificate template.",tags:["NIST SP 800-88","HDD / SSD / USB","Verification"],status:"Any practical sanitization demonstration must be performed only on approved disposable media and documented with real verification evidence."}
  ];
  const cards = document.querySelectorAll('#projects .card');
@@ -52,10 +52,8 @@
  const tags = document.getElementById('modal-tags');
  const status = document.getElementById('modal-status');
  function open(i){
-   const d=details[i]; if(!d)return;
-   eyebrow.textContent=d.eyebrow; title.textContent=d.title; desc.textContent=d.description; status.textContent=d.status;
-   tags.innerHTML=''; d.tags.forEach(t=>{const s=document.createElement('span');s.className='tag';s.textContent=t;tags.appendChild(s);});
-   modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
+   const d=details[i]; if(!d||!d.url)return;
+   window.location.href=d.url;
  }
  function close(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
  cards.forEach((card,i)=>{card.setAttribute('tabindex','0');card.setAttribute('role','button');card.setAttribute('aria-label','Open '+details[i].title);card.addEventListener('click',()=>open(i));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i);}});});
